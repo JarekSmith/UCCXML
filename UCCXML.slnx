@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UCCXML.Cli/UCCXML.Cli.csproj" />
+    <Project Path="src/UCCXML.Core/UCCXML.Core.csproj" />
+  </Folder>
+</Solution>
