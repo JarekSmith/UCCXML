@@ -14,6 +14,8 @@ public class Details
   public required Dictionary<string, string> CollateralText;
   static readonly JsonSerializerOptions _options = new() { IncludeFields = true };
 
+  public Details() { }
+
   static public Details BuildDetails(string path)
   {
     if (!File.Exists(path)) throw new Exception("Missing details.json");
@@ -29,25 +31,6 @@ public class Details
     string? SosKey = Environment.GetEnvironmentVariable("CALICO_SOS_KEY");
     if (ApiKey is null || SosKey is null) throw new Exception("Environment variables 'CALICO_API_KEY' and 'CALICO_SOS_KEY' must be set.");
     return (ApiKey, SosKey);
-  }
-
-  public async Task WaitAndDisplayTimeRemainingAsync()
-  {
-    int seconds = WaitTimeSeconds ?? 3600; // Wait 1 hour by default;
-    Console.WriteLine($"WaitTimeSeconds is null {WaitTimeSeconds is null}");
-    var duration = TimeSpan.FromSeconds(seconds);
-    var endTime = DateTime.UtcNow + duration;
-    var endTimeLocal = DateTime.Now + duration;
-    using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
-
-    while (true)
-    {
-      var remaining = endTime - DateTime.UtcNow;
-      if (remaining <= TimeSpan.Zero) break;
-      Console.Write($"\rDocuments will be ready at {endTimeLocal:hh\\:mm\\:ss} - Time remaining: {remaining:hh\\:mm\\:ss}  ");
-      await timer.WaitForNextTickAsync();
-    }
-    Console.WriteLine("");
   }
 }
 

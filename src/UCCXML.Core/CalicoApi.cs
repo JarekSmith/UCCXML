@@ -13,15 +13,20 @@ public partial class CalicoApi
   static readonly string _baseUrl = @"https://calico.sos.ca.gov";
   static readonly string _apiUrl = "ucc/v1/api/";
   readonly HttpClient _client;
-  public CalicoApi(string apiKey, string sosKey)
+  private readonly ILogger<CalicoApi> _logger;
+  public CalicoApi(string apiKey, string sosKey, ILogger<CalicoApi>? logger = null)
   {
+    _logger = logger ?? NullLogger<CalicoApi>.Instance;
     _client = new() { BaseAddress = new Uri(_baseUrl) };
     _client.DefaultRequestHeaders.Add("Ocp-Apim-Subscription-Key", apiKey);
     _client.DefaultRequestHeaders.Add("SOS-Key", sosKey);
   }
   async Task<HttpResponseMessage> SendGET(string endpoint)
   {
-    Console.WriteLine($"URL = {_client.BaseAddress}/{_apiUrl}{endpoint}");
+    if (_logger.IsEnabled(LogLevel.Debug))
+    {
+      _logger.LogDebug("URL = {BaseAddress}/{ApiUrl}{Endpoint}", _client.BaseAddress, _apiUrl, endpoint);
+    }
     var response = await _client.GetAsync(_apiUrl + endpoint);
     return response;
   }

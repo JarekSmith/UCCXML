@@ -3,11 +3,8 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <SelfContained>true</SelfContained>
-	<PublishSingleFile>true</PublishSingleFile>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-	<AcceptNPOIOSMFLicense>true</AcceptNPOIOSMFLicense>
+	  <PublishSingleFile>true</PublishSingleFile>
+    <AcceptNPOIOSMFLicense>true</AcceptNPOIOSMFLicense>
   </PropertyGroup>
 
   <ItemGroup>

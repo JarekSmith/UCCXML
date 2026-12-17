@@ -36,7 +36,8 @@ public partial class Debtor
       return _fileName;
     }
   }
-  public Debtor() { }
+  private readonly ILogger<Debtor> _logger;
+  public Debtor(ILogger<Debtor>? logger) => _logger = logger ?? NullLogger<Debtor>.Instance;
 
   public XElement AsXElement()
   {
@@ -77,7 +78,8 @@ public partial class Debtor
   {
     var result = await calicoApi.SubmitFilingsAsync(AsSubmissionXElement(details).ToString());
     if (result.ReceiptId is not null) ReceiptId = result.ReceiptId;
-    else Console.WriteLine("Failed to retrieve receipt id.\nResponse below.\n--------------\n" + (await result.Response.Content.ReadAsStringAsync()));
+    else throw new HttpRequestException("Failed to retrieve receipt id.\nResponse below.\n--------------\n" +
+        (await result.Response.Content.ReadAsStringAsync()));
   }
 
   internal async Task<byte[]?> GetDocumentAsync(CalicoApi calicoApi)
@@ -85,7 +87,7 @@ public partial class Debtor
     if (ReceiptId is null) throw new Exception("Attempting to retrieve document without submitting.");
     var result = await calicoApi.GetDocumentAsync(ReceiptId);
     if (result.Code == System.Net.HttpStatusCode.OK) return result.Document;
-    Console.WriteLine($"Document not ready: {result.Code}");
+    _logger.LogDebug($"Document not ready: {result.Code}");
     return null;
   }
   public class Receipt(string dealName, string receiptId)
